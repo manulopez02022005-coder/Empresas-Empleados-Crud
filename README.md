@@ -1,52 +1,212 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Gestión de Empresas y Empleados
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Este es un proyecto Laravel que implementa un CRUD completo para gestionar empresas y empleados. Permite crear, leer, actualizar y eliminar empresas y empleados, con una interfaz web moderna usando Bootstrap.
 
-## About Laravel
+## Características
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **CRUD de Empresas**: Crear, ver, editar y eliminar empresas.
+- **CRUD de Empleados**: Crear, ver, editar y eliminar empleados asociados a empresas.
+- **Relaciones**: Un empleado pertenece a una empresa (relación uno a muchos).
+- **Interfaz Web**: Vistas responsivas con Bootstrap 5.
+- **Validación**: Validación de formularios en el backend.
+- **Mensajes de Éxito/Error**: Feedback al usuario después de operaciones.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Requisitos
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.1 o superior
+- Composer
+- Node.js y npm (para assets)
+- Base de datos (MySQL, PostgreSQL, SQLite, etc.)
 
-## Learning Laravel
+## Instalación
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+1. **Clona el repositorio:**
+   ```bash
+   git clone https://github.com/manulopez02022005-coder/Empresas-Empleados-Crud.git
+   cd Empresas-Empleados-Crud
+   ```
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+2. **Instala las dependencias de PHP:**
+   ```bash
+   composer install
+   ```
 
-## Laravel Sponsors
+3. **Instala las dependencias de JavaScript:**
+   ```bash
+   npm install
+   ```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+4. **Configura el archivo de entorno:**
+   Copia el archivo de ejemplo y configura tu base de datos:
+   ```bash
+   cp .env.example .env
+   ```
+   Edita `.env` y configura las variables de base de datos (DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD).
 
-### Premium Partners
+5. **Genera la clave de aplicación:**
+   ```bash
+   php artisan key:generate
+   ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+6. **Ejecuta las migraciones y seeders:**
+   ```bash
+   php artisan migrate
+   php artisan db:seed
+   ```
+   Esto creará las tablas y poblará la base de datos con datos de ejemplo.
+
+7. **Compila los assets (opcional):**
+   ```bash
+   npm run build
+   ```
+
+8. **Inicia el servidor de desarrollo:**
+   ```bash
+   php artisan serve
+   ```
+   Accede a `http://localhost:8000` en tu navegador.
+
+## Uso
+
+- **Empresas**: Navega a `/empresas` para gestionar empresas.
+- **Empleados**: Navega a `/empleados` para gestionar empleados.
+- La aplicación incluye navegación entre secciones.
+
+## Estructura del Proyecto
+
+- **Modelos**: `Empresa` y `Empleado` con relaciones Eloquent.
+- **Controladores**: `EmpresaController` y `EmpleadoController` con métodos CRUD.
+- **Vistas**: Blade templates en `resources/views/empresas/` y `resources/views/empleados/`.
+- **Rutas**: Definidas en `routes/web.php` usando resource routes.
+- **Migraciones**: Crean las tablas `empresas` y `empleados`.
+- **Seeders**: Poblan la base de datos con datos de ejemplo.
+
+## Tecnologías Utilizadas
+
+- **Laravel 11**: Framework PHP.
+- **Bootstrap 5**: Framework CSS para la interfaz.
+- **MySQL/PostgreSQL/SQLite**: Base de datos.
+- **Eloquent ORM**: Para interacciones con la base de datos.
+
+## Contribución
+
+Si deseas contribuir:
+1. Fork el repositorio.
+2. Crea una rama para tu feature (`git checkout -b feature/nueva-funcionalidad`).
+3. Commit tus cambios (`git commit -am 'Agrega nueva funcionalidad'`).
+4. Push a la rama (`git push origin feature/nueva-funcionalidad`).
+5. Crea un Pull Request.
+
+## Licencia
+
+Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más detalles.
+
+---
+
+# Company and Employee Management System
+
+This is a Laravel project that implements a complete CRUD for managing companies and employees. It allows creating, reading, updating, and deleting companies and employees, with a modern web interface using Bootstrap.
+
+## Features
+
+- **Company CRUD**: Create, view, edit, and delete companies.
+- **Employee CRUD**: Create, view, edit, and delete employees associated with companies.
+- **Relationships**: An employee belongs to a company (one-to-many relationship).
+- **Web Interface**: Responsive views with Bootstrap 5.
+- **Validation**: Backend form validation.
+- **Success/Error Messages**: User feedback after operations.
+
+## Requirements
+
+- PHP 8.1 or higher
+- Composer
+- Node.js and npm (for assets)
+- Database (MySQL, PostgreSQL, SQLite, etc.)
+
+## Installation
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/manulopez02022005-coder/Empresas-Empleados-Crud.git
+   cd Empresas-Empleados-Crud
+   ```
+
+2. **Install PHP dependencies:**
+   ```bash
+   composer install
+   ```
+
+3. **Install JavaScript dependencies:**
+   ```bash
+   npm install
+   ```
+
+4. **Configure the environment file:**
+   Copy the example file and configure your database:
+   ```bash
+   cp .env.example .env
+   ```
+   Edit `.env` and set the database variables (DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD).
+
+5. **Generate the application key:**
+   ```bash
+   php artisan key:generate
+   ```
+
+6. **Run migrations and seeders:**
+   ```bash
+   php artisan migrate
+   php artisan db:seed
+   ```
+   This will create the tables and populate the database with sample data.
+
+7. **Compile assets (optional):**
+   ```bash
+   npm run build
+   ```
+
+8. **Start the development server:**
+   ```bash
+   php artisan serve
+   ```
+   Access `http://localhost:8000` in your browser.
+
+## Usage
+
+- **Companies**: Navigate to `/empresas` to manage companies.
+- **Employees**: Navigate to `/empleados` to manage employees.
+- The application includes navigation between sections.
+
+## Project Structure
+
+- **Models**: `Empresa` and `Empleado` with Eloquent relationships.
+- **Controllers**: `EmpresaController` and `EmpleadoController` with CRUD methods.
+- **Views**: Blade templates in `resources/views/empresas/` and `resources/views/empleados/`.
+- **Routes**: Defined in `routes/web.php` using resource routes.
+- **Migrations**: Create the `empresas` and `empleados` tables.
+- **Seeders**: Populate the database with sample data.
+
+## Technologies Used
+
+- **Laravel 11**: PHP Framework.
+- **Bootstrap 5**: CSS Framework for the interface.
+- **MySQL/PostgreSQL/SQLite**: Database.
+- **Eloquent ORM**: For database interactions.
 
 ## Contributing
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+If you want to contribute:
+1. Fork the repository.
+2. Create a branch for your feature (`git checkout -b feature/new-feature`).
+3. Commit your changes (`git commit -am 'Add new feature'`).
+4. Push to the branch (`git push origin feature/new-feature`).
+5. Create a Pull Request.
 
-## Code of Conduct
+## License
+
+This project is under the MIT License. See the `LICENSE` file for more details.
+
+Este proyecto está bajo la Licencia MIT. Ver el archivo LICENSE para más detalles.
 
 In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
 
